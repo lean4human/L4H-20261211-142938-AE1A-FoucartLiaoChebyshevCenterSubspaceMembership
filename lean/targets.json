@@ -24,6 +24,30 @@
           "value": "若答案为肯定，局部最优恢复点就属于模型算子的核与观测伴随算子值域之和。当模型算子的核有限维时，即使环境空间是无限维的，搜索也可以限制在有限维子空间中。"
         }
       },
+      "review": {
+        "boundary_cases": "The feasible set may be a singleton. Both inequalities include their boundary. Nonempty bounded feasibility excludes common nonzero kernel directions. Zero observations yield central symmetry.",
+        "correspondence": {
+          "conclusion": "Each Chebyshev center is required to be the sum of a vector in the model kernel and a vector in the observation adjoint range.",
+          "correspondence": "The covering-radius implication compares the candidate against every competitor. Nonempty bounded feasibility gives exactly the worst-distance comparison in the frozen manuscript.",
+          "definitions": "Section Two supplies the local feasible set and the smallest enclosing ball. The model subspace is the model kernel, which agrees with the approximation subspace when the model map projects orthogonally onto its complement.",
+          "hypotheses": "Full recovery uses a real Hilbert space and finitely many real observations. The same positive bound constrains the model norm and observation residual. The feasible set is nonempty and bounded.",
+          "reviewer": "site-review-4nnUQ3BIbdIZXaO8mKzaPLaKS4_39Rv3BVJD9PqCnWY",
+          "scope": "The target preserves the affirmative universal direction and includes infinite-dimensional real Hilbert spaces. The authors separately ask about regularization, linear images and near optimality.",
+          "source_statement": "Foucart and Liao ask in the first arXiv version, Section Five, Question One, page thirteen, whether the Chebyshev center always lies in the sum of the model subspace and the range of the observation adjoint."
+        },
+        "dependencies": "The target imports Mathlib for Hilbert and Euclidean spaces, boundedness, and the adjoint. The earlier positive case cited by the authors has both special operator assumptions.",
+        "domains": "The ambient space is a complete real inner product space, the data space is real Euclidean, and the operators are bounded and real linear.",
+        "evidence": {
+          "audit_sha256": "a09f04613d821494f4a481d1e04eeae9f51f9dd1736b95863482830a66df478c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "262d4f8b9d9d55091ed655c4e8b4bbcb97b6d818af13493306df6ed5e1411627"
+        },
+        "nonvacuity": "The real line with identity model and observation maps, datum zero and bound one has a bounded nonempty interval with center at zero.",
+        "preparer": "site-publication-ae952efad6c2099e3b03529ea74dfe336ddfde3d",
+        "reviewer": "site-review-4nnUQ3BIbdIZXaO8mKzaPLaKS4_39Rv3BVJD9PqCnWY",
+        "source_sha256": "1b763e4b0d50fccd622cbdeb580b4e8c0fbd848f9827b89218af08b9ca27b42e",
+        "target_digest": "9b6057755d751ca7bd2fd80ebf206e579685de43bb5c62beb08a5d55c4dbca44"
+      },
       "source": {
         "authors": [
           "Simon Foucart",
@@ -35,7 +59,7 @@
         "revision": "ae952efad6c2099e3b03529ea74dfe336ddfde3d",
         "sha256": "1b763e4b0d50fccd622cbdeb580b4e8c0fbd848f9827b89218af08b9ca27b42e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9b6057755d751ca7bd2fd80ebf206e579685de43bb5c62beb08a5d55c4dbca44"
     }
   }
