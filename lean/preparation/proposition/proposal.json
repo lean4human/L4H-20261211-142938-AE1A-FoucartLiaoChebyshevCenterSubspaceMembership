@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $H$ be a real Hilbert space of arbitrary dimension and let $m$ be a natural number. Let $P\\colon H\\to H$ and $\\Lambda\\colon H\\to\\mathbb R^m$ be bounded linear maps, let $y\\in\\mathbb R^m$, and let $\\varepsilon>0$. Use the Euclidean norm on $\\mathbb R^m$. Set $V=\\ker P$ and define",
+      "id": "ambient-and-data",
+      "lean_fragment": "∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]\n    (m : ℕ) (P : H →L[ℝ] H) (Λ : H →L[ℝ] EuclideanSpace ℝ (Fin m))\n    (y : EuclideanSpace ℝ (Fin m)) (ε : ℝ), 0 < ε →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $H$ be a real Hilbert space of arbitrary dimension and let $m$ be a natural number. Let $P\\colon H\\to H$ and $\\Lambda\\colon H\\to\\mathbb R^m$ be bounded linear maps, let $y\\in\\mathbb R^m$, and let $\\varepsilon>0$. Use the Euclidean norm on $\\mathbb R^m$. Set $V=\\ker P$ and define\n$$\nC=\\{f\\in H:\\|Pf\\|_H\\le\\varepsilon,\\ \\|y-\\Lambda f\\|_2\\le\\varepsilon\\}.\n$$\nAssume that $C$ is nonempty and bounded.",
+      "id": "feasible-set",
+      "lean_fragment": "let C : Set H := {f | ‖P f‖ ≤ ε ∧ ‖y - Λ f‖ ≤ ε}\n    C.Nonempty → Bornology.IsBounded C →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For full recovery with $Q=\\operatorname{Id}_H$, does the Chebyshev center of $C$ always belong to $V+\\operatorname{ran}(\\Lambda^*)$, where $\\Lambda^*$ is the Hilbert space adjoint? In other words, for every choice of the parameters above and every $c\\in H$ satisfying\n$$\n\\sup_{f\\in C}\\|f-c\\|_H\\le\\sup_{f\\in C}\\|f-z\\|_H\\qquad\\text{for every }z\\in H,\n$$\nmust there exist $v\\in H$ and $w\\in\\mathbb R^m$ with $Pv=0$ and $c=v+\\Lambda^*w$?",
+      "id": "chebyshev-center",
+      "lean_fragment": "∀ c : H,\n      (∀ z : H, ∀ r : ℝ, (∀ f ∈ C, ‖f - z‖ ≤ r) → ∀ f ∈ C, ‖f - c‖ ≤ r) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For full recovery with $Q=\\operatorname{Id}_H$, does the Chebyshev center of $C$ always belong to $V+\\operatorname{ran}(\\Lambda^*)$, where $\\Lambda^*$ is the Hilbert space adjoint? In other words, for every choice of the parameters above and every $c\\in H$ satisfying\n$$\n\\sup_{f\\in C}\\|f-c\\|_H\\le\\sup_{f\\in C}\\|f-z\\|_H\\qquad\\text{for every }z\\in H,\n$$\nmust there exist $v\\in H$ and $w\\in\\mathbb R^m$ with $Pv=0$ and $c=v+\\Lambda^*w$?",
+      "id": "membership",
+      "lean_fragment": "∃ (v : H) (w : EuclideanSpace ℝ (Fin m)), P v = 0 ∧ c = v + Λ.adjoint w",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ae952efad6c2099e3b03529ea74dfe336ddfde3d",
+  "reading": {
+    "en": {
+      "contribution": "This entry states the two feasibility constraints with a common positive bound, compares enclosing radii in the whole Hilbert space, and expresses membership as a sum of a kernel vector and an adjoint image.",
+      "credit": "Simon Foucart and Chunyang Liao posed the question in the first arXiv version of their paper on exactness of S-procedure relaxation for Chebyshev centers. Under their joint model projection and observation assumptions, they deduced membership from the affine dependence of a regularized solution established in their earlier work.",
+      "motivation": "The Chebyshev center minimizes worst-case error in local recovery from noisy observations. The question asks whether the center lies in the sum of the model kernel and the range of the observation adjoint. An affirmative answer would reduce the search to a finite-dimensional space because nonempty bounded feasibility forces the observations to be injective on the model kernel.",
+      "statement": "For full recovery with $Q=\\operatorname{Id}_H$, does the Chebyshev center of $C$ always belong to $V+\\operatorname{ran}(\\Lambda^*)$, where $\\Lambda^*$ is the Hilbert space adjoint? In other words, for every choice of the parameters above and every $c\\in H$ satisfying\n$$\n\\sup_{f\\in C}\\|f-c\\|_H\\le\\sup_{f\\in C}\\|f-z\\|_H\\qquad\\text{for every }z\\in H,\n$$\nmust there exist $v\\in H$ and $w\\in\\mathbb R^m$ with $Pv=0$ and $c=v+\\Lambda^*w$?",
+      "title": "Foucart and Liao’s question on subspace membership of the Chebyshev center"
+    },
+    "zh": {
+      "contribution": "本条目使用共同的正界表达两项可行性约束，以整个希尔伯特空间中的包围半径比较刻画切比雪夫中心，并用核向量与伴随像向量的分解表达子空间归属。",
+      "credit": "Simon Foucart 与 Chunyang Liao 在研究切比雪夫中心的 S 程序松弛何时精确的论文第一版预印本中提出此问。两位作者还依据其早期论文中正则化解对参数的仿射依赖，说明在模型投影与观测映射的联合假设下成立的归属结论。",
+      "motivation": "在含噪观测的局部恢复中，切比雪夫中心使最坏情形下的误差最小。原题问中心是否属于模型算子的核与观测算子的伴随值域之和。可行集非空有界时，观测映射在模型算子的核上单射。若答案为肯定，搜索即可限制在有限维子空间。",
+      "statement": "在全量恢复 $Q=\\operatorname{Id}_H$ 时，$C$ 的切比雪夫中心是否总属于 $V+\\operatorname{ran}(\\Lambda^*)$？这里 $\\Lambda^*$ 是希尔伯特空间伴随。具体地，对满足上述条件的任意参数，以及满足\n$$\n\\sup_{f\\in C}\\|f-c\\|_H\\le\\sup_{f\\in C}\\|f-z\\|_H\\qquad\\text{对所有 }z\\in H\n$$\n的任意 $c\\in H$，是否必有 $v\\in H$ 和 $w\\in\\mathbb R^m$ 使 $Pv=0$ 且 $c=v+\\Lambda^*w$？",
+      "title": "Foucart 与 Liao 的切比雪夫中心子空间归属问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-142938-AE1A-FoucartLiaoChebyshevCenterSubspaceMembership",
+  "review_scope": {
+    "boundary_cases": "The feasible set may be a singleton. Both inequalities include their boundary. Nonempty bounded feasibility excludes common nonzero kernel directions. Zero observations yield central symmetry.",
+    "correspondence": {
+      "conclusion": "Each Chebyshev center is required to be the sum of a vector in the model kernel and a vector in the observation adjoint range.",
+      "correspondence": "The covering-radius implication compares the candidate against every competitor. Nonempty bounded feasibility gives exactly the worst-distance comparison in the frozen manuscript.",
+      "definitions": "Section Two supplies the local feasible set and the smallest enclosing ball. The model subspace is the model kernel, which agrees with the approximation subspace when the model map projects orthogonally onto its complement.",
+      "hypotheses": "Full recovery uses a real Hilbert space and finitely many real observations. The same positive bound constrains the model norm and observation residual. The feasible set is nonempty and bounded.",
+      "reviewer": "site-review-4nnUQ3BIbdIZXaO8mKzaPLaKS4_39Rv3BVJD9PqCnWY",
+      "scope": "The target preserves the affirmative universal direction and includes infinite-dimensional real Hilbert spaces. The authors separately ask about regularization, linear images and near optimality.",
+      "source_statement": "Foucart and Liao ask in the first arXiv version, Section Five, Question One, page thirteen, whether the Chebyshev center always lies in the sum of the model subspace and the range of the observation adjoint."
+    },
+    "dependencies": "The target imports Mathlib for Hilbert and Euclidean spaces, boundedness, and the adjoint. The earlier positive case cited by the authors has both special operator assumptions.",
+    "domains": "The ambient space is a complete real inner product space, the data space is real Euclidean, and the operators are bounded and real linear.",
+    "nonvacuity": "The real line with identity model and observation maps, datum zero and bound one has a bounded nonempty interval with center at zero.",
+    "preparer": "site-publication-ae952efad6c2099e3b03529ea74dfe336ddfde3d",
+    "reviewer": "site-review-4nnUQ3BIbdIZXaO8mKzaPLaKS4_39Rv3BVJD9PqCnWY",
+    "source_sha256": "1b763e4b0d50fccd622cbdeb580b4e8c0fbd848f9827b89218af08b9ca27b42e",
+    "target_digest": "9b6057755d751ca7bd2fd80ebf206e579685de43bb5c62beb08a5d55c4dbca44"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Simon Foucart",
+      "Chunyang Liao"
+    ],
+    "locator": "Section Five, Some Open Questions, Question One, page thirteen. The feasible set is given by Equation Twenty-Five on the same page and the definition of the Chebyshev center in Section Two, page four. 第十三页，第五节“一些开放问题”第一问。可行集见同页第二十五式，切比雪夫中心的定义见第四页第二节。",
+    "path": "README.md",
+    "prior_credit": "Simon Foucart and Chunyang Liao posed the question. They deduced membership under their joint assumptions on the model projection and the observation map from the affine dependence of the regularized solution established in their earlier paper on optimal recovery from inaccurate data in Hilbert spaces. 本题由 Simon Foucart 与 Chunyang Liao 提出。在对模型投影和观测映射的联合假设下，两位作者通过其早先论文所证的正则化解对参数的仿射依赖推出该归属结论。",
+    "revision": "ae952efad6c2099e3b03529ea74dfe336ddfde3d",
+    "sha256": "1b763e4b0d50fccd622cbdeb580b4e8c0fbd848f9827b89218af08b9ca27b42e"
+  },
+  "source_digest": "1b763e4b0d50fccd622cbdeb580b4e8c0fbd848f9827b89218af08b9ca27b42e",
+  "sources": {
+    "README.md": {
+      "sha256": "1b763e4b0d50fccd622cbdeb580b4e8c0fbd848f9827b89218af08b9ca27b42e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]\n    (m : ℕ) (P : H →L[ℝ] H) (Λ : H →L[ℝ] EuclideanSpace ℝ (Fin m))\n    (y : EuclideanSpace ℝ (Fin m)) (ε : ℝ), 0 < ε →\n    let C : Set H := {f | ‖P f‖ ≤ ε ∧ ‖y - Λ f‖ ≤ ε}\n    C.Nonempty → Bornology.IsBounded C →\n    ∀ c : H,\n      (∀ z : H, ∀ r : ℝ, (∀ f ∈ C, ‖f - z‖ ≤ r) → ∀ f ∈ C, ‖f - c‖ ≤ r) →\n      ∃ (v : H) (w : EuclideanSpace ℝ (Fin m)), P v = 0 ∧ c = v + Λ.adjoint w\n",
+    "state": "preparing",
+    "target_digest": "9b6057755d751ca7bd2fd80ebf206e579685de43bb5c62beb08a5d55c4dbca44"
+  },
+  "target_id": "proposition"
+}

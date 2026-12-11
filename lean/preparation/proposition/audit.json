@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The ambient space may have zero or infinite dimension. With zero observations any admissible feasible set is symmetric about zero, so its center belongs to the model kernel.",
+      "clause": "ambient-and-data",
+      "conclusion": "Every such choice is subject to the membership question when the feasible set is admissible and the candidate is a center.",
+      "definitions": "Completeness supplies the ambient Hilbert space. Real Euclidean vectors indexed by the observation count carry the Euclidean norm.",
+      "dependencies": "Mathlib provides complete inner product spaces, Euclidean spaces and continuous real linear maps.",
+      "hypotheses": "Both maps are bounded and real linear. Strict positivity of the common bound is an implication hypothesis.",
+      "nonvacuity": "The real line with identity model and observation maps, zero datum and bound one gives a nonempty bounded interval.",
+      "quantifiers": "The outer binders range over the real Hilbert space, observation count, model and observation maps, datum and common bound.",
+      "scope_and_credit": "Section Five explicitly asks for Hilbert spaces that may be infinite-dimensional and drops the two special operator assumptions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality at either bound is allowed. Empty and unbounded feasible sets lie outside the implication hypotheses.",
+      "clause": "feasible-set",
+      "conclusion": "The let-bound set supplies exactly the local feasible signals used for every enclosing-ball comparison.",
+      "definitions": "The model norm is the ambient norm. The residual is data minus the observation of the signal and uses the observation-space norm.",
+      "dependencies": "Section Two gives the noisy local feasible set. Equation Twenty-Five supplies both model and uncertainty norm constraints.",
+      "hypotheses": "Both weak inequalities have the shared bound in Equation Twenty-Five. The intersection must be nonempty and bounded.",
+      "nonvacuity": "The identity-map interval example meets both constraints. Existence of a center follows for nonempty bounded sets in a Hilbert space.",
+      "quantifiers": "Each candidate signal is tested using the same model, observations, datum and shared positive bound.",
+      "scope_and_credit": "The shared bound belongs to the first preprint’s Section Five. Nonempty bounded feasibility makes the Chebyshev center well defined.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The antecedent excludes negative radii on nonempty sets. A feasible singleton can have radius zero.",
+      "clause": "chebyshev-center",
+      "conclusion": "Taking the trial point’s distance supremum as a radius gives the displayed inequality. The inequality in turn passes every valid trial radius to the candidate.",
+      "definitions": "A radius bounds all distances to a trial point exactly when the corresponding closed ball contains the feasible set.",
+      "dependencies": "The equivalence uses the order characterization of the real supremum for the set of feasible distances.",
+      "hypotheses": "For each trial point, nonemptiness and boundedness of the feasible set give a nonempty real distance set bounded above.",
+      "nonvacuity": "Nonempty bounded subsets of a Hilbert space admit a center. The midpoint of the identity-map feasible interval provides one example.",
+      "quantifiers": "Each candidate is compared with every ambient point and every real upper bound on its distances to feasible signals.",
+      "scope_and_credit": "The least-radius definition is from Section Two. Section Five takes full recovery, giving ambient points as the trial centers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With a zero model kernel the first witness is zero. With a zero observation adjoint the second summand vanishes.",
+      "clause": "membership",
+      "conclusion": "The final equality expresses the candidate as a sum of a kernel vector and an adjoint image, in the affirmative direction of the question.",
+      "definitions": "The first vector is in the kernel when its model image is zero. Applying the adjoint to the second vector represents an arbitrary element of the adjoint range.",
+      "dependencies": "The continuous real linear observation map has a Hilbert adjoint by completeness of the spaces involved.",
+      "hypotheses": "The same two operators and feasible set are used. The candidate satisfies the whole-space Chebyshev center condition.",
+      "nonvacuity": "The sum can be a proper subspace, for example for an invertible model operator on the real plane with one observation.",
+      "quantifiers": "For every candidate center, two existential witnesses range over the signal space and the finite-dimensional observation space.",
+      "scope_and_credit": "Foucart and Liao posed this membership question as the first item in Section Five. The affirmative argument there assumes the two special operator conditions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "262d4f8b9d9d55091ed655c4e8b4bbcb97b6d818af13493306df6ed5e1411627",
+  "repository": "lean4human/L4H-20261211-142938-AE1A-FoucartLiaoChebyshevCenterSubspaceMembership",
+  "reviewer_operation": "site-review-4nnUQ3BIbdIZXaO8mKzaPLaKS4_39Rv3BVJD9PqCnWY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clauses cover the real Hilbert space, observations and data, common positive bound, feasibility, least enclosing radius over the whole ambient space and the claimed decomposition into a kernel vector and an adjoint image. They exhaust Question One of Section Five, with Section Two supplying the local feasible set and center definitions.",
+  "source_digest": "1b763e4b0d50fccd622cbdeb580b4e8c0fbd848f9827b89218af08b9ca27b42e",
+  "target_id": "proposition"
+}
