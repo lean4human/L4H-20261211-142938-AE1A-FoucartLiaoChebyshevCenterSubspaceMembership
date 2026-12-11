@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-142938-AE1A-FoucartLiaoChebyshevCenterSubspaceMembership",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For full recovery with $Q=\\operatorname{Id}_H$, does the Chebyshev center of $C$ always belong to $V+\\operatorname{ran}(\\Lambda^*)$, where $\\Lambda^*$ is the Hilbert space adjoint? In other words, for every choice of the parameters above and every $c\\in H$ satisfying\n$$\n\\sup_{f\\in C}\\|f-c\\|_H\\le\\sup_{f\\in C}\\|f-z\\|_H\\qquad\\text{for every }z\\in H,\n$$\nmust there exist $v\\in H$ and $w\\in\\mathbb R^m$ with $Pv=0$ and $c=v+\\Lambda^*w$?",
+          "title": "Foucart and Liao’s question on subspace membership of the Chebyshev center",
+          "value": "An affirmative answer would place the optimal local recovery point in the sum of the model kernel and the range of the observation adjoint. With a finite-dimensional model kernel, this would restrict the search to a finite-dimensional subspace even when the ambient space is infinite-dimensional."
+        },
+        "zh": {
+          "statement": "在全量恢复 $Q=\\operatorname{Id}_H$ 时，$C$ 的切比雪夫中心是否总属于 $V+\\operatorname{ran}(\\Lambda^*)$？这里 $\\Lambda^*$ 是希尔伯特空间伴随。具体地，对满足上述条件的任意参数，以及满足\n$$\n\\sup_{f\\in C}\\|f-c\\|_H\\le\\sup_{f\\in C}\\|f-z\\|_H\\qquad\\text{对所有 }z\\in H\n$$\n的任意 $c\\in H$，是否必有 $v\\in H$ 和 $w\\in\\mathbb R^m$ 使 $Pv=0$ 且 $c=v+\\Lambda^*w$？",
+          "title": "Foucart 与 Liao 的切比雪夫中心子空间归属问题",
+          "value": "若答案为肯定，局部最优恢复点就属于模型算子的核与观测伴随算子值域之和。当模型算子的核有限维时，即使环境空间是无限维的，搜索也可以限制在有限维子空间中。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Simon Foucart",
+          "Chunyang Liao"
+        ],
+        "locator": "Section Five, Some Open Questions, Question One, page thirteen. The feasible set is given by Equation Twenty-Five on the same page and the definition of the Chebyshev center in Section Two, page four. 第十三页，第五节“一些开放问题”第一问。可行集见同页第二十五式，切比雪夫中心的定义见第四页第二节。",
+        "path": "README.md",
+        "prior_credit": "Simon Foucart and Chunyang Liao posed the question. They deduced membership under their joint assumptions on the model projection and the observation map from the affine dependence of the regularized solution established in their earlier paper on optimal recovery from inaccurate data in Hilbert spaces. 本题由 Simon Foucart 与 Chunyang Liao 提出。在对模型投影和观测映射的联合假设下，两位作者通过其早先论文所证的正则化解对参数的仿射依赖推出该归属结论。",
+        "revision": "ae952efad6c2099e3b03529ea74dfe336ddfde3d",
+        "sha256": "1b763e4b0d50fccd622cbdeb580b4e8c0fbd848f9827b89218af08b9ca27b42e"
+      },
+      "state": "preparing",
+      "target_digest": "9b6057755d751ca7bd2fd80ebf206e579685de43bb5c62beb08a5d55c4dbca44"
+    }
+  }
 }
